@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources · Steven James Friedman IV</title>
+  <link rel="stylesheet" href="ethereal.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦆</text></svg>">
+  <style>
+    .back-link { font-size: 13px; color: #777; text-decoration: none; display: inline-block; margin-bottom: 20px; }
+    .back-link:hover { color: #ccc; }
+
+    .res-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .res-buttons .btn.active { background: #fff; color: #111; border-color: #fff; }
+
+    .viewer { background: #141414; border: 1px solid #222; border-radius: 12px; overflow: hidden; min-height: 200px; }
+    .viewer-empty { padding: 60px 20px; text-align: center; font-size: 13px; color: #555; }
+    .viewer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #222; }
+    .viewer-title { font-size: 13.5px; font-weight: 600; color: #ddd; }
+    .viewer-open { font-size: 12px; color: #777; text-decoration: none; white-space: nowrap; }
+    .viewer-open:hover { color: #ccc; }
+    .viewer iframe, .viewer video { display: block; width: 100%; border: 0; background: #000; }
+    .viewer iframe.pdf { height: 80vh; min-height: 480px; }
+    .viewer iframe.yt, .viewer video { aspect-ratio: 16 / 9; height: auto; }
+    .viewer img { display: block; max-width: 100%; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="avatar">
+        <img src="assets/steven0.png" alt="Steven">
+      </div>
+      <div>
+        <h1 class="title">Resources</h1>
+        <p class="subtitle">Steven James Friedman IV</p>
+      </div>
+    </div>
+  </header>
+
+  <a href="newnew.html" class="back-link">← Back to home</a>
+
+  <div class="res-buttons" id="res-buttons"></div>
+
+  <div class="viewer" id="viewer">
+    <div class="viewer-empty">Select a resource above to view it.</div>
+  </div>
+
+  <footer class="footer">
+    Steven James Friedman IV &nbsp;·&nbsp; Trombonist. Music educator. Lover of all instruments. Human bean.
+  </footer>
+
+  <script>
+    // To add a resource, add one line here.
+    // type: "pdf" | "video" | "youtube" | "image"
+    // For youtube, src is the video ID (the part after v= in the URL).
+    const resources = [
+      { title: "Resume",                    type: "pdf",   src: "assets/Realresume.pdf" },
+      { title: "Bio & Teaching Philosophy", type: "pdf",   src: "assets/BioPhil.pdf" },
+      { title: "Sample Lesson Plan",        type: "pdf",   src: "assets/P2LP.pdf" },
+      { title: "Conducting Video",          type: "video", src: "assets/StevenConducting.mp4" },
+    ];
+
+    const buttons = document.getElementById('res-buttons');
+    const viewer = document.getElementById('viewer');
+
+    function show(i) {
+      const r = resources[i];
+      [...buttons.children].forEach((b, j) => b.classList.toggle('active', i === j));
+
+      let media = '';
+      if (r.type === 'pdf')     media = `<iframe class="pdf" src="${r.src}" title="${r.title}"></iframe>`;
+      if (r.type === 'video')   media = `<video controls preload="metadata" src="${r.src}"></video>`;
+      if (r.type === 'youtube') media = `<iframe class="yt" src="https://www.youtube.com/embed/${r.src}" title="${r.title}" allowfullscreen></iframe>`;
+      if (r.type === 'image')   media = `<img src="${r.src}" alt="${r.title}">`;
+
+      const link = r.type === 'youtube' ? `https://www.youtube.com/watch?v=${r.src}` : r.src;
+      viewer.innerHTML = `
+        <div class="viewer-head">
+          <span class="viewer-title">${r.title}</span>
+          <a class="viewer-open" href="${link}" target="_blank">Open in new tab ↗</a>
+        </div>${media}`;
+    }
+
+    resources.forEach((r, i) => {
+      const b = document.createElement('button');
+      b.className = 'btn btn-secondary';
+      b.textContent = r.title;
+      b.onclick = () => show(i);
+      buttons.appendChild(b);
+    });
+  </script>
+
+</body>
+</html>
