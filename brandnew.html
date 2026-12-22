@@ -6,6 +6,31 @@
   <title>Steven James Friedman IV</title>
   <link rel="stylesheet" href="ethereal.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦆</text></svg>">
+  <style>
+    .construction-zone {
+      position: relative;
+      min-height: 380px;
+      border: 2px dashed #f5c518;
+      border-radius: 12px;
+      overflow: hidden;
+      background: repeating-linear-gradient(45deg, #141414, #141414 14px, #191808 14px, #191808 28px);
+    }
+    .cz-img { position: absolute; max-width: 45%; height: auto; }
+    .cz-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(-2deg);
+      width: 80%; text-align: center;
+      font-size: 20px; font-weight: 700;
+      color: #f5c518;
+      text-shadow: 2px 2px 0 #000;
+      animation: cz-blink 1.4s steps(2, start) infinite;
+    }
+    @keyframes cz-blink { to { opacity: .35; } }
+    @media (min-width: 640px) {
+      .construction-zone { min-height: 440px; }
+      .cz-text { font-size: 28px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -122,16 +147,13 @@
 
   <section class="section-gap">
     <p class="section-label">Images from my life</p>
-    <div class="gallery-cols">
-      <!-- <div class="gallery-item"><img src="assets/steven6.jpg" alt=""></div> -->
-      <div class="gallery-item"><img src="assets/steven2.png" alt=""></div>
-      <div class="gallery-item"><img src="assets/steven8.png" alt=""></div>
-      <div class="gallery-item"><img src="assets/steven7.png" alt=""></div>
-      <div class="gallery-item"><img src="assets/steven4.jpg" alt=""></div>
-      <div class="gallery-item"><img src="assets/steven3.png" alt=""></div>
-      <div class="gallery-item"><img src="assets/steven9.png" alt=""></div>
-      <div class="gallery-item"><img src="assets/steven5.png" alt=""></div>
-      <div class="gallery-item"><img src="assets/steven1.png" alt=""></div>
+    <div class="construction-zone">
+      <img class="cz-img" src="assets/construction.gif"  alt="Under construction sign" style="top:4%;  left:3%;  width:260px; transform:rotate(-4deg);">
+      <img class="cz-img" src="assets/construction1.gif" alt="Construction worker digging" style="top:6%;  right:6%; width:110px; transform:rotate(6deg);">
+      <img class="cz-img" src="assets/construction2.gif" alt="Pikachu under construction" style="bottom:5%; left:8%; width:150px; transform:rotate(3deg);">
+      <img class="cz-img" src="assets/construction1.gif" alt="Construction worker digging" style="bottom:8%; left:46%; width:90px; transform:rotate(-8deg) scaleX(-1);">
+      <img class="cz-img" src="assets/construction.gif"  alt="Under construction sign" style="bottom:4%; right:3%; width:200px; transform:rotate(5deg);">
+      <p class="cz-text">Currently under construction! Check back soon :)</p>
     </div>
   </section>
 
